@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>量子コンピューターはパラレルワールド</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #FFE44D;
+  --orange: #FF7A3D;
+  --pink: #FF5CA8;
+  --mint: #3DFFCE;
+  --sky: #3DB5FF;
+  --purple: #A855F7;
+  --lime: #A8FF3D;
+  --red: #FF4D6A;
+  --bg: #FFFDF5;
+  --ink: #1a1a2e;
+  --card-shadow: 5px 5px 0px #1a1a2e;
+  --card-shadow-lg: 7px 7px 0px #1a1a2e;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* custom cursor */
+#cursor {
+  position: fixed;
+  width: 22px; height: 22px;
+  background: var(--yellow);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.15s, height 0.15s, background 0.15s;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index: 100;
+  background: var(--yellow);
+  border-bottom: 3px solid var(--ink);
+  padding: 12px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+}
+.nav-links { display:flex; gap:8px; list-style:none; }
+.nav-links a {
+  background: var(--ink);
+  color: var(--yellow);
+  font-size: 0.75rem; font-weight: 700;
+  text-decoration: none;
+  padding: 5px 14px;
+  border-radius: 99px;
+  transition: transform 0.15s, background 0.15s;
+  display: block;
+}
+.nav-links a:hover { background: var(--pink); transform: translateY(-2px); }
+@media(max-width:560px){ .nav-links{display:none;} }
+
+/* ===== HERO ===== */
+header {
+  min-height: 100vh;
+  padding: 120px 24px 80px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,228,77,0.5) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(61,181,255,0.4) 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, rgba(255,92,168,0.35) 0%, transparent 38%),
+    radial-gradient(circle at 20% 80%, rgba(61,255,206,0.35) 0%, transparent 35%),
+    var(--bg);
+  overflow: hidden;
+}
+
+/* floating shapes */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  animation: float var(--d) ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes float {
+  from { transform: translateY(0) rotate(0deg); }
+  to   { transform: translateY(-20px) rotate(10deg); }
+}
+
+.hero-label {
+  display: inline-block;
+  background: var(--mint);
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  padding: 6px 22px;
+  font-size: 0.8rem; font-weight: 900;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+  box-shadow: 3px 3px 0 var(--ink);
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(2rem, 7vw, 4.2rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 28px;
+  animation: popIn 0.5s 0.12s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+h1 .accent { color: var(--pink); }
+h1 .accent2 { color: var(--sky); }
+
+.hero-card {
+  max-width: 620px;
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 24px 32px;
+  box-shadow: var(--card-shadow-lg);
+  text-align: left;
+  animation: popIn 0.5s 0.24s cubic-bezier(0.34,1.56,0.64,1) both;
+  margin-bottom: 40px;
+}
+.hero-card .kv {
+  font-size: 1rem; font-weight: 900;
+  color: var(--pink);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-card p {
+  font-size: 0.92rem; color: #444;
+  line-height: 1.8;
+}
+
+/* SVG illust in hero */
+.hero-illust {
+  animation: popIn 0.6s 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes popIn {
+  from { opacity:0; transform: scale(0.7); }
+  to   { opacity:1; transform: scale(1); }
+}
+
+/* ===== SECTION WRAPPER ===== */
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+section {
+  padding: 80px 0;
+}
+
+.sec-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 36px;
+}
+.sec-num-badge {
+  background: var(--ink);
+  color: var(--yellow);
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  padding: 6px 16px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+h2.sec-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.3rem, 3.5vw, 2rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+p.body-text {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--card-shadow);
+  margin: 20px 0;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.card:hover {
+  transform: translate(-2px,-2px);
+  box-shadow: var(--card-shadow-lg);
+}
+.card-title {
+  font-weight: 900; font-size: 1rem;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ===== HIGHLIGHT ===== */
+.hl {
+  border-radius: 14px;
+  padding: 20px 24px;
+  border: 3px solid var(--ink);
+  margin: 20px 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: var(--card-shadow);
+}
+.hl.yellow { background: var(--yellow); }
+.hl.mint   { background: var(--mint); }
+.hl.pink   { background: #FFD6EC; }
+.hl.sky    { background: #D6EEFF; }
+
+/* ===== BIG NUMBER ===== */
+.big-num-wrap {
+  text-align:center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: var(--card-shadow-lg);
+  margin: 28px 0;
+}
+.big-num {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  color: var(--ink);
+  line-height: 1;
+  display: block;
+  animation: wiggle 2s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%,100%{ transform: rotate(-1deg); }
+  50%{ transform: rotate(1deg); }
+}
+.big-num-sub {
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 700;
+  margin-top: 10px;
+  display: block;
+}
+
+/* ===== SECTION DIVIDER ===== */
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0;
+  padding: 28px 0;
+}
+.divider-line {
+  flex:1; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 8px, transparent 8px, transparent 16px);
+}
+.divider-emoji { font-size: 1.6rem; }
+
+/* ===== BIT DIAGRAM ===== */
+.bit-row {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: center; margin: 16px 0;
+}
+.bit-box {
+  width: 58px; height: 58px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  display: flex; align-items:center; justify-content: center;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s;
+}
+.bit-box:hover { transform: scale(1.12) rotate(-3deg); }
+.bit-box.b0 { background: #e8e8e8; color: #999; }
+.bit-box.b1 { background: var(--sky); color: var(--ink); }
+.bit-box.qb {
+  background: linear-gradient(135deg, var(--yellow), var(--pink), var(--mint));
+  color: var(--ink);
+  font-size: 0.72rem;
+  text-align: center;
+  animation: qglow 2s ease-in-out infinite alternate;
+}
+@keyframes qglow {
+  from { box-shadow: 3px 3px 0 var(--ink), 0 0 0 rgba(255,92,168,0); }
+  to   { box-shadow: 3px 3px 0 var(--ink), 0 0 16px rgba(255,92,168,0.6); }
+}
+.bit-label-row {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.72rem; color: #666; font-weight: 700;
+  margin-bottom: 8px;
+}
+.bit-label-row span { width: 58px; text-align: center; }
+
+/* ===== PARALLEL WORLDS ===== */
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.world-card {
+  border-radius: 16px;
+  border: 3px solid var(--ink);
+  padding: 16px 10px;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.18s, box-shadow 0.18s;
+  cursor: default;
+}
+.world-card:hover {
+  transform: translate(-3px,-3px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.world-card .wid {
+  font-size: 0.65rem; font-weight: 900; letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+.world-card .wstate {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+}
+.world-card .wdesc { font-size: 0.7rem; margin-top: 4px; opacity: 0.8; }
+.w1{background:#FFE44D;} .w2{background:#FF9EE0;} .w3{background:#3DFFCE;}
+.w4{background:#FFB03D;} .w5{background:#3DB5FF;} .w6{background:#B8FF3D;}
+.w7{background:#FF7A7A;} .w8{background:#C084FC;}
+
+/* ===== COMPARE ===== */
+.compare {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin: 24px 0;
+}
+@media(max-width:520px){ .compare{grid-template-columns:1fr;} }
+.cmp-card {
+  border-radius: 20px;
+  border: 3px solid var(--ink);
+  padding: 24px 20px;
+  box-shadow: var(--card-shadow);
+}
+.cmp-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--ink);
+}
+.cmp-card ul { list-style: none; }
+.cmp-card ul li {
+  font-size: 0.85rem; padding: 6px 0;
+  display: flex; gap: 8px; align-items: flex-start;
+  border-bottom: 1px dotted #ccc;
+  color: #333;
+}
+.cmp-card ul li::before { content:'✔'; flex-shrink:0; margin-top:1px; font-size:0.8rem; }
+.cmp-classic { background: #f0f0f0; }
+.cmp-classic h3 { color: #555; }
+.cmp-classic li::before { color:#999; }
+.cmp-quantum { background: linear-gradient(135deg, #E8D5FF, #D6EEFF); }
+.cmp-quantum h3 { color: var(--purple); }
+.cmp-quantum li::before { color: var(--purple); }
+
+/* ===== STEPS ===== */
+.step-list { margin: 24px 0; }
+.step-item {
+  display: flex; gap: 18px;
+  padding: 20px 0;
+  border-bottom: 2px dashed #ddd;
+}
+.step-item:last-child { border-bottom: none; }
+.step-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.step-body h4 { font-weight: 900; font-size: 0.97rem; margin-bottom: 5px; color: var(--ink); }
+.step-body p { font-size: 0.86rem; color: #555; line-height: 1.75; margin:0; }
+.tags { margin-top: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
+.tag {
+  background: var(--ink); color: white;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 99px;
+}
+.tag.yellow { background: var(--yellow); color: var(--ink); }
+.tag.mint   { background: var(--mint);   color: var(--ink); }
+.tag.pink   { background: var(--pink);   color: white; }
+
+/* ===== TYPE CARDS ===== */
+.type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+@media(max-width:520px){ .type-grid{grid-template-columns:1fr;} }
+.type-card {
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  padding: 28px 22px;
+  box-shadow: var(--card-shadow-lg);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.type-card:hover {
+  transform: translate(-3px,-3px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.type-card .ticon { font-size: 2.8rem; margin-bottom: 12px; }
+.type-card h3 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+.type-card .tsub { font-size: 0.75rem; font-weight: 700; opacity:0.65; margin-bottom: 14px; }
+.type-card ul { list-style: none; }
+.type-card ul li {
+  font-size: 0.84rem; color:#333;
+  padding: 5px 0;
+  border-bottom: 1px dotted #bbb;
+  display: flex; gap: 8px;
+}
+.type-card ul li::before { content:'★'; font-size:0.65rem; flex-shrink:0; margin-top:3px; }
+.tc-gate { background: linear-gradient(160deg, #E8D5FF, #F5EAFF); }
+.tc-gate h3 { color: var(--purple); }
+.tc-gate li::before { color: var(--purple); }
+.tc-anneal { background: linear-gradient(160deg, #D6EEFF, #E8F8FF); }
+.tc-anneal h3 { color: var(--sky); }
+.tc-anneal li::before { color: var(--sky); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  padding: 60px 24px;
+}
+footer .f-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.5rem;
+  color: var(--yellow);
+  margin-bottom: 12px;
+}
+footer p { color: #aaa; font-size: 0.87rem; line-height: 1.8; }
+.heart { color: var(--pink); }
+
+/* ===== FADE IN ===== */
+.fade-in {
+  opacity:0; transform: translateY(30px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-in.visible { opacity:1; transform: translateY(0); }
+
+/* ===== SECTION BG ALT ===== */
+.sec-alt { background: linear-gradient(180deg, #fff8f0, var(--bg)); }
+.sec-alt2 { background: linear-gradient(180deg, #f0f8ff, var(--bg)); }
+.sec-alt3 { background: linear-gradient(180deg, #f8f0ff, var(--bg)); }
+
+/* === SVG DIAGRAMS === */
+svg text { font-family: 'Noto Sans JP', 'Fredoka One', sans-serif; }
+
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">⚛️ 量子 × パラワ</a>
+  <ul class="nav-links">
+    <li><a href="#speed">速度</a></li>
+    <li><a href="#how">仕組み</a></li>
+    <li><a href="#try">試す</a></li>
+    <li><a href="#types">種類</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+  <!-- floating bubbles -->
+  <div class="bubble" style="width:80px;height:80px;background:#FFE44D;top:12%;left:8%;--d:3.2s;"></div>
+  <div class="bubble" style="width:50px;height:50px;background:#FF5CA8;top:18%;right:10%;--d:2.8s;animation-delay:0.5s;"></div>
+  <div class="bubble" style="width:65px;height:65px;background:#3DFFCE;bottom:18%;left:12%;--d:3.8s;animation-delay:1s;"></div>
+  <div class="bubble" style="width:42px;height:42px;background:#3DB5FF;bottom:22%;right:8%;--d:2.5s;animation-delay:0.2s;"></div>
+  <div class="bubble" style="width:30px;height:30px;background:#A8FF3D;top:45%;left:4%;--d:4s;animation-delay:1.5s;"></div>
+  <div class="bubble" style="width:36px;height:36px;background:#FF7A3D;top:38%;right:5%;--d:3.1s;animation-delay:0.8s;"></div>
+
+  <div class="hero-label">🌀 NEW CONCEPT</div>
+
+  <h1>量子コンピューターは<br><span class="accent">パラレル</span><span class="accent2">ワールド</span></h1>
+
+  <!-- Hero SVG Illustration -->
+  <div class="hero-illust" style="margin: 16px 0 28px;">
+    <svg width="420" height="200" viewBox="0 0 420 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Center quantum computer -->
+      <rect x="165" y="60" width="90" height="80" rx="16" fill="#A855F7" stroke="#1a1a2e" stroke-width="3"/>
+      <rect x="178" y="74" width="64" height="40" rx="8" fill="#E8D5FF" stroke="#1a1a2e" stroke-width="2"/>
+      <text x="210" y="98" text-anchor="middle" font-size="10" font-weight="900" fill="#A855F7">量子</text>
+      <text x="210" y="110" text-anchor="middle" font-size="8" font-weight="700" fill="#555">コンピューター</text>
+      <!-- Legs -->
+      <rect x="185" y="138" width="14" height="16" rx="4" fill="#1a1a2e"/>
+      <rect x="221" y="138" width="14" height="16" rx="4" fill="#1a1a2e"/>
+
+      <!-- World bubbles floating around -->
+      <!-- World A -->
+      <circle cx="58" cy="60" r="36" fill="#FFE44D" stroke="#1a1a2e" stroke-width="3"/>
+      <text x="58" y="55" text-anchor="middle" font-size="8" font-weight="900" fill="#1a1a2e">WORLD A</text>
+      <text x="58" y="70" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1a2e">00</text>
+      <!-- World B -->
+      <circle cx="58" cy="150" r="30" fill="#FF5CA8" stroke="#1a1a2e" stroke-width="3"/>
+      <text x="58" y="146" text-anchor="middle" font-size="7" font-weight="900" fill="white">WORLD B</text>
+      <text x="58" y="160" text-anchor="middle" font-size="10" font-weight="900" fill="white">01</text>
+      <!-- World C -->
+      <circle cx="362" cy="60" r="36" fill="#3DFFCE" stroke="#1a1a2e" stroke-width="3"/>
+      <text x="362" y="55" text-anchor="middle" font-size="8" font-weight="900" fill="#1a1a2e">WORLD C</text>
+      <text x="362" y="70" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1a2e">10</text>
+      <!-- World D -->
+      <circle cx="362" cy="150" r="30" fill="#3DB5FF" stroke="#1a1a2e" stroke-width="3"/>
+      <text x="362" y="146" text-anchor="middle" font-size="7" font-weight="900" fill="white">WORLD D</text>
+      <text x="362" y="160" text-anchor="middle" font-size="10" font-weight="900" fill="white">11</text>
+
+      <!-- Arrows from center to worlds -->
+      <line x1="165" y1="88" x2="94" y2="72" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+      <line x1="165" y1="110" x2="88" y2="140" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+      <line x1="255" y1="88" x2="326" y2="72" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+      <line x1="255" y1="110" x2="332" y2="140" stroke="#1a1a2e" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+
+      <!-- label "同時に処理！" -->
+      <rect x="148" y="8" width="124" height="28" rx="14" fill="#FF7A3D" stroke="#1a1a2e" stroke-width="2"/>
+      <text x="210" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="white">同時に処理！⚡</text>
+
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#1a1a2e"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="hero-card">
+    <div class="kv">🌀 量子コンピューターはパラレルワールド（異なる宇宙）で処理してるから速度が１億倍！！</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ======= SECTION 1 ======= -->
+<section id="speed">
+  <div class="wrap">
+    <div class="sec-header fade-in">
+      <div class="sec-num-badge">01</div>
+      <h2 class="sec-title">量子コンピューターの<br>速度は１億倍</h2>
+    </div>
+
+    <p class="body-text fade-in">「１億倍速い」と言っても、なかなかピンとこないですよね。まずは普通のコンピューターと何が違うのか、例え話で考えてみましょう！</p>
+
+    <!-- Maze analogy SVG -->
+    <div class="card fade-in">
+      <div class="card-title">🧩 迷路で考えてみよう！</div>
+
+      <svg width="100%" viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" style="max-width:660px;display:block;margin:0 auto 16px;">
+        <!-- Classic computer side -->
+        <rect x="10" y="10" width="310" height="220" rx="18" fill="#f0f0f0" stroke="#1a1a2e" stroke-width="3"/>
+        <text x="165" y="36" text-anchor="middle" font-size="13" font-weight="900" fill="#555">🖥 普通のコンピューター</text>
+
+        <!-- Maze grid classic -->
+        <rect x="30" y="50" width="270" height="160" rx="10" fill="white" stroke="#ccc" stroke-width="2"/>
+        <!-- walls -->
+        <line x1="90" y1="50" x2="90" y2="150" stroke="#999" stroke-width="3"/>
+        <line x1="150" y1="100" x2="150" y2="210" stroke="#999" stroke-width="3"/>
+        <line x1="210" y1="50" x2="210" y2="130" stroke="#999" stroke-width="3"/>
+        <!-- path: one red route going wrong -->
+        <polyline points="50,80 80,80 80,170 130,170 130,120 170,120 170,90 200,90" fill="none" stroke="#FF4D6A" stroke-width="3" stroke-dasharray="6,3"/>
+        <!-- X mark (dead end) -->
+        <text x="205" y="95" font-size="14" font-weight="900" fill="#FF4D6A">✗</text>
+        <!-- arrow going back -->
+        <polyline points="200,90 170,90 170,140 220,140 220,180 280,180" fill="none" stroke="#3DB5FF" stroke-width="3" stroke-dasharray="6,3" marker-end="url(#arr2)"/>
+        <text x="175" y="200" font-size="10" font-weight="700" fill="#555">1本ずつ試す → 遅い</text>
+
+        <!-- Quantum side -->
+        <rect x="380" y="10" width="310" height="220" rx="18" fill="#E8D5FF" stroke="#1a1a2e" stroke-width="3"/>
+        <text x="535" y="36" text-anchor="middle" font-size="13" font-weight="900" fill="#A855F7">⚛️ 量子コンピューター</text>
+
+        <!-- Maze grid quantum with multiple simultaneous paths -->
+        <rect x="400" y="50" width="270" height="160" rx="10" fill="white" stroke="#A855F7" stroke-width="2"/>
+        <line x1="460" y1="50" x2="460" y2="150" stroke="#ddd" stroke-width="2"/>
+        <line x1="520" y1="100" x2="520" y2="210" stroke="#ddd" stroke-width="2"/>
+        <line x1="580" y1="50" x2="580" y2="130" stroke="#ddd" stroke-width="2"/>
+        <!-- Multiple simultaneous paths -->
+        <polyline points="420,80 450,80 450,170 500,170 500,120 540,120 540,90 570,90 570,180 640,180" fill="none" stroke="#FFE44D" stroke-width="2.5" opacity="0.9"/>
+        <polyline points="420,80 420,160 480,160 480,100 560,100 560,180 640,180" fill="none" stroke="#FF5CA8" stroke-width="2.5" opacity="0.9"/>
+        <polyline points="420,80 420,120 550,120 550,60 610,60 610,180 640,180" fill="none" stroke="#3DFFCE" stroke-width="2.5" opacity="0.9"/>
+        <!-- GOAL -->
+        <rect x="624" y="168" width="30" height="24" rx="6" fill="#A8FF3D" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="639" y="184" text-anchor="middle" font-size="9" font-weight="900" fill="#1a1a2e">GOAL</text>
+        <text x="475" y="200" font-size="10" font-weight="700" fill="#A855F7">全ルートを同時に！→ 速い🚀</text>
+
+        <defs>
+          <marker id="arr2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#3DB5FF"/>
+          </marker>
+        </defs>
+      </svg>
+      <p style="font-size:0.87rem;color:#555;margin:0;">普通のコンピューターは道を<strong>1本ずつ確認</strong>します。量子コンピューターは全ての道を<strong>同時に走る</strong>イメージ！</p>
+    </div>
+
+    <div class="big-num-wrap fade-in">
+      <span class="big-num">× 1億倍</span>
+      <span class="big-num-sub">特定の問題において、普通のコンピューターとの速度差</span>
+    </div>
+
+    <div class="hl yellow fade-in">
+      ⚡ Googleの量子コンピューターは、普通のコンピューターなら <strong>1万年かかる計算</strong> を、わずか <strong>200秒</strong> で解いたと発表しました！（2019年）
+    </div>
+
+    <p class="body-text fade-in">ただし、量子コンピューターが全ての計算に強いわけではありません。<strong>「とにかく多くの可能性を一気に探す」タイプの問題</strong>に超強いのです。</p>
+  </div>
+</section>
+
+<div class="divider wrap"><div class="divider-line"></div><div class="divider-emoji">🌀</div><div class="divider-line"></div></div>
+
+<!-- ======= SECTION 2 (NEW) ======= -->
+<section id="binary" class="sec-alt">
+  <div class="wrap">
+    <div class="sec-header fade-in">
+      <div class="sec-num-badge">02</div>
+      <h2 class="sec-title">コンピューターは「0と1」だけで動いている！</h2>
+    </div>
+
+    <p class="body-text fade-in">スマホもパソコンもゲームも、実はたった <strong>2つの数字「0と1」</strong> だけで全てを処理しています。文字も画像も動画も音楽も、全部0と1の組み合わせ！これを知らない人、実はすごく多いんです。</p>
+
+    <div class="card fade-in">
+      <div class="card-title">💡 電気のスイッチと同じ！</div>
+      <svg width="100%" viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;display:block;margin:8px auto 14px;">
+        <rect x="30" y="30" width="240" height="130" rx="18" fill="#f0f0f0" stroke="#1a1a2e" stroke-width="3"/>
+        <text x="150" y="56" text-anchor="middle" font-size="13" font-weight="900" fill="#555">スイッチ OFF</text>
+        <rect x="110" y="66" width="80" height="50" rx="10" fill="#ccc" stroke="#1a1a2e" stroke-width="2.5"/>
+        <rect x="118" y="88" width="64" height="20" rx="6" fill="#aaa" stroke="#999" stroke-width="1.5"/>
+        <text x="150" y="103" text-anchor="middle" font-size="11" font-weight="900" fill="#888">OFF</text>
+        <text x="150" y="148" text-anchor="middle" font-size="22" font-weight="900" fill="#999">= 0</text>
+        <text x="230" y="110" font-size="30">🔌</text>
+        <text x="290" y="105" font-size="28" fill="#FF7A3D">↔</text>
+        <rect x="350" y="30" width="240" height="130" rx="18" fill="#FFF8DC" stroke="#1a1a2e" stroke-width="3"/>
+        <text x="470" y="56" text-anchor="middle" font-size="13" font-weight="900" fill="#1a1a2e">スイッチ ON</text>
+        <rect x="430" y="66" width="80" height="50" rx="10" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2.5"/>
+        <rect x="438" y="70" width="64" height="20" rx="6" fill="#FFD700" stroke="#e5c200" stroke-width="1.5"/>
+        <text x="470" y="85" text-anchor="middle" font-size="11" font-weight="900" fill="#a07800">ON</text>
+        <text x="470" y="148" text-anchor="middle" font-size="22" font-weight="900" fill="#FF7A3D">= 1</text>
+        <text x="550" y="110" font-size="30">💡</text>
+      </svg>
+      <p style="font-size:0.87rem;color:#555;margin:0;">コンピューターの中には無数の超小さなスイッチ（トランジスタ）があります。ONなら <strong>1</strong>、OFFなら <strong>0</strong>。それだけ！</p>
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-title">🔤 文字も画像も、全部0と1に変換されている</div>
+      <svg width="100%" viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;display:block;margin:8px auto 14px;">
+        <rect x="20" y="30" width="80" height="80" rx="12" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="60" y="80" text-anchor="middle" font-size="40" font-weight="900" fill="#1a1a2e">A</text>
+        <text x="60" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#555">文字「A」</text>
+        <text x="112" y="78" font-size="22" fill="#FF7A3D">→</text>
+        <rect x="140" y="30" width="160" height="80" rx="12" fill="#E8D5FF" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="220" y="75" text-anchor="middle" font-size="18" font-weight="900" fill="#A855F7" font-family="monospace">01000001</text>
+        <text x="220" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#555">0と1に変換</text>
+        <text x="318" y="78" font-size="22" fill="#FF7A3D">→</text>
+        <rect x="346" y="30" width="80" height="80" rx="12" fill="#FFD6EC" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="386" y="82" text-anchor="middle" font-size="36">❤️</text>
+        <text x="386" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#555">画像・絵文字</text>
+        <text x="438" y="78" font-size="22" fill="#FF7A3D">→</text>
+        <rect x="464" y="30" width="140" height="80" rx="12" fill="#D6EEFF" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="534" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#3DB5FF" font-family="monospace">11110000 10011111</text>
+        <text x="534" y="86" text-anchor="middle" font-size="11" font-weight="900" fill="#3DB5FF" font-family="monospace">10011000 10001100</text>
+        <text x="534" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#555">0と1に変換</text>
+        <rect x="20" y="150" width="580" height="36" rx="10" fill="#A8FF3D" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="310" y="173" text-anchor="middle" font-size="12" font-weight="900" fill="#1a1a2e">どんな情報も、コンピューターの中では 0 と 1 の羅列になっている！</text>
+      </svg>
+      <p style="font-size:0.87rem;color:#555;margin:0;">「A」という文字は <strong>01000001</strong> という8つの0と1で表されます。動画や音楽は、何億もの0と1が並んでいるんです！</p>
+    </div>
+
+    <div class="hl yellow fade-in">
+      🤔 <strong>なんで0と1しか使わないの？</strong><br>
+      0と1（ON/OFF）だけにすることで、電気のノイズに強くなり、エラーが起きにくくなります。「絶対にONかOFFか」という2択なら間違えにくいですよね。これが70年以上コンピューターが進化し続けた土台です！
+    </div>
+
+    <div class="card fade-in">
+      <div class="card-title">⚡ どのくらいの速さで処理してるの？</div>
+      <svg width="100%" viewBox="0 0 620 120" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;display:block;margin:8px auto 12px;">
+        <rect x="10" y="10" width="185" height="100" rx="14" fill="#f0f0f0" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="102" y="38" text-anchor="middle" font-size="11" font-weight="900" fill="#555">古いスマホ（1GHz）</text>
+        <text x="102" y="72" text-anchor="middle" font-size="20" font-weight="900" fill="#888">10億回</text>
+        <text x="102" y="95" text-anchor="middle" font-size="9" fill="#777">1秒間に0と1を処理</text>
+        <rect x="215" y="10" width="185" height="100" rx="14" fill="#FFF8DC" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="307" y="38" text-anchor="middle" font-size="11" font-weight="900" fill="#FF7A3D">最新スマホ（3GHz）</text>
+        <text x="307" y="72" text-anchor="middle" font-size="20" font-weight="900" fill="#FF7A3D">30億回</text>
+        <text x="307" y="95" text-anchor="middle" font-size="9" fill="#777">1秒間に0と1を処理</text>
+        <rect x="420" y="10" width="185" height="100" rx="14" fill="#E8D5FF" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="512" y="38" text-anchor="middle" font-size="11" font-weight="900" fill="#A855F7">ハイエンドPC</text>
+        <text x="512" y="66" text-anchor="middle" font-size="18" font-weight="900" fill="#A855F7">数百億〜</text>
+        <text x="512" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#A855F7">数兆回</text>
+        <text x="512" y="104" text-anchor="middle" font-size="9" fill="#777">1秒間に0と1を処理</text>
+      </svg>
+      <p style="font-size:0.87rem;color:#555;margin:0;">普通のコンピューターも十分すごい！でも「全パターンを一気に試す」ような問題には限界があります。そこで量子コンピューターの出番です。</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider wrap"><div class="divider-line"></div><div class="divider-emoji">⚛️</div><div class="divider-line"></div></div>
+
+<!-- ======= SECTION 3 (was 2) ======= -->
+<section id="how" class="sec-alt">
+  <div class="wrap">
+    <div class="sec-header fade-in">
+      <div class="sec-num-badge">03</div>
+      <h2 class="sec-title">量子コンピューター・普通のコンピューターとの違い</h2>
+    </div>
+
+    <p class="body-text fade-in">仕組みを理解するために、まず「ビット」から見ていきましょう！</p>
+
+    <!-- Bit explanation -->
+    <div class="card fade-in">
+      <div class="card-title">💾 普通のコンピューターの「ビット」</div>
+      <p style="font-size:0.88rem;color:#555;margin-bottom:16px;">コンピューターは全ての情報を <strong>0 か 1</strong> だけで表します。これが「ビット（bit）」です。</p>
+      <div class="bit-label-row">
+        <span>ビット</span><span>ビット</span><span>ビット</span><span>ビット</span><span>ビット</span><span>ビット</span>
+      </div>
+      <div class="bit-row">
+        <div class="bit-box b0">0</div>
+        <div class="bit-box b1">1</div>
+        <div class="bit-box b0">0</div>
+        <div class="bit-box b0">0</div>
+        <div class="bit-box b1">1</div>
+        <div class="bit-box b1">1</div>
+      </div>
+      <p style="font-size:0.82rem;color:#777;margin:8px 0 0;text-align:center;">ビットは必ず <strong>0 か 1</strong> のどちらか一方。同時に両方にはなれない！</p>
+    </div>
+
+    <!-- Qubit explanation -->
+    <div class="card fade-in">
+      <div class="card-title">🌀 量子コンピューターの「量子ビット（qubit）」</div>
+      <p style="font-size:0.88rem;color:#555;margin-bottom:16px;">量子ビットは <strong>0 でも 1 でもある</strong> 不思議な状態が取れます。これを「<strong>重ね合わせ</strong>（スーパーポジション）」と言います。</p>
+      <div class="bit-label-row">
+        <span>量子ビット</span><span>量子ビット</span><span>量子ビット</span>
+      </div>
+      <div class="bit-row">
+        <div class="bit-box qb">0<br>も<br>1も</div>
+        <div class="bit-box qb">0<br>も<br>1も</div>
+        <div class="bit-box qb">0<br>も<br>1も</div>
+      </div>
+      <p style="font-size:0.82rem;color:#777;margin:8px 0 0;text-align:center;">観測するまで「0でもあり1でもある」！これを「重ね合わせ」といいます✨</p>
+    </div>
+
+    <!-- Superposition coin illustration -->
+    <div class="card fade-in">
+      <div class="card-title">🪙「重ね合わせ」って何？コインで考えてみよう！</div>
+      <p style="font-size:0.88rem;color:#555;margin-bottom:16px;">「0でも1でもある」って、どういう状態？コインを使って考えると超わかりやすい👇</p>
+
+      <svg width="100%" viewBox="0 0 620 165" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;display:block;margin:0 auto 14px;">
+        <rect x="10" y="10" width="175" height="145" rx="14" fill="#FFF8DC" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="97" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#FF7A3D">回転中のコイン</text>
+        <ellipse cx="97" cy="90" rx="40" ry="40" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2.5"/>
+        <ellipse cx="97" cy="90" rx="16" ry="40" fill="#FFD700" stroke="#1a1a2e" stroke-width="1.5" opacity="0.6"/>
+        <text x="97" y="86" text-anchor="middle" font-size="10" font-weight="900" fill="#a07800">表？</text>
+        <text x="97" y="100" text-anchor="middle" font-size="10" font-weight="900" fill="#a07800">裏？</text>
+        <text x="97" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#FF7A3D">両方が混ざった状態！</text>
+        <text x="197" y="92" font-size="24" fill="#FF7A3D">→</text>
+        <text x="191" y="110" font-size="9" font-weight="700" fill="#FF7A3D">テーブルに</text>
+        <text x="191" y="122" font-size="9" font-weight="700" fill="#FF7A3D">置いた瞬間</text>
+        <rect x="228" y="10" width="170" height="145" rx="14" fill="#D6EEFF" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="313" y="34" text-anchor="middle" font-size="10" font-weight="900" fill="#3DB5FF">結果 A</text>
+        <ellipse cx="313" cy="88" rx="40" ry="40" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="313" y="95" text-anchor="middle" font-size="26">😊</text>
+        <text x="313" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="#3DB5FF">表！ = 0</text>
+        <text x="410" y="92" font-size="18" fill="#bbb">or</text>
+        <rect x="435" y="10" width="170" height="145" rx="14" fill="#FFD6EC" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="520" y="34" text-anchor="middle" font-size="10" font-weight="900" fill="#FF5CA8">結果 B</text>
+        <ellipse cx="520" cy="88" rx="40" ry="40" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="520" y="95" text-anchor="middle" font-size="26">🌟</text>
+        <text x="520" y="138" text-anchor="middle" font-size="13" font-weight="900" fill="#FF5CA8">裏！ = 1</text>
+      </svg>
+
+      <div style="background:#f8f8f8;border-radius:12px;padding:14px 18px;margin-bottom:14px;">
+        <p style="font-size:0.87rem;color:#333;margin:0;line-height:1.9;">
+          🪙 コインを空中で回転させている間、そのコインは<strong>「表でも裏でもある」状態</strong>です。<br>
+          テーブルに置いて止まった瞬間、初めて「表か裏か」が決まります。<br><br>
+          ⚛️ 量子ビットも全く同じ！<strong>観測（見る）前は「0でも1でもある」状態</strong>で、観測した瞬間にどちらかに決まります。<br>
+          この「見るまでどっちでもある」状態を<strong>「重ね合わせ」</strong>と呼びます。
+        </p>
+      </div>
+
+      <svg width="100%" viewBox="0 0 620 100" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;display:block;margin:0 auto 12px;">
+        <rect x="10" y="10" width="275" height="80" rx="14" fill="#E8D5FF" stroke="#A855F7" stroke-width="2.5"/>
+        <text x="147" y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#A855F7">観測する前（重ね合わせ）</text>
+        <rect x="30" y="44" width="100" height="30" rx="8" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="80" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="#1a1a2e">0 でもある</text>
+        <text x="147" y="64" font-size="14" fill="#A855F7">+</text>
+        <rect x="165" y="44" width="100" height="30" rx="8" fill="#FF5CA8" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="215" y="64" text-anchor="middle" font-size="12" font-weight="900" fill="white">1 でもある</text>
+        <text x="147" y="92" text-anchor="middle" font-size="9" fill="#777">全パターンを同時に保持！</text>
+        <text x="298" y="57" font-size="22" fill="#FF7A3D">→</text>
+        <text x="292" y="73" font-size="9" font-weight="700" fill="#FF7A3D">観測!</text>
+        <rect x="328" y="10" width="275" height="80" rx="14" fill="#f0f0f0" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="465" y="34" text-anchor="middle" font-size="12" font-weight="900" fill="#555">観測した後</text>
+        <rect x="348" y="44" width="100" height="30" rx="8" fill="#3DB5FF" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="398" y="64" text-anchor="middle" font-size="16" font-weight="900" fill="white">0</text>
+        <text x="460" y="64" font-size="16" fill="#bbb">or</text>
+        <rect x="488" y="44" width="100" height="30" rx="8" fill="#FF5CA8" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="538" y="64" text-anchor="middle" font-size="16" font-weight="900" fill="white">1</text>
+        <text x="465" y="92" text-anchor="middle" font-size="9" fill="#777">どちらかひとつに決まる</text>
+      </svg>
+
+      <div class="hl mint" style="margin:0;">
+        ✨ <strong>量子コンピューターがすごい理由はここ！</strong><br>
+        普通のビットは「0か1」どちらかしか持てないけど、量子ビットは<strong>「0でも1でもある」状態のまま計算できる</strong>。だから全パターンを一度に計算できちゃうんです！
+      </div>
+    </div>
+
+    <div class="hl mint fade-in">
+      🌌 <strong>ここがパラレルワールドとつながるポイント！</strong><br>
+      量子ビットが「0でも1でもある」ということは、<strong>0の世界と1の世界、両方のパラレルワールドで同時に計算が進んでいる</strong>と考えることができます。
+    </div>
+
+    <!-- Parallel worlds count SVG -->
+    <div class="card fade-in">
+      <div class="card-title">🚀 量子ビットが増えるほど、世界が爆発的に増える！</div>
+      <svg width="100%" viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;display:block;margin:8px auto 12px;">
+        <!-- 1 qubit -->
+        <rect x="10" y="20" width="130" height="120" rx="14" fill="#FFF8DC" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="75" y="46" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1a2e">1量子ビット</text>
+        <circle cx="50" cy="90" r="20" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="50" y="95" text-anchor="middle" font-size="9" font-weight="900">世界0</text>
+        <circle cx="100" cy="90" r="20" fill="#FF5CA8" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="100" y="95" text-anchor="middle" font-size="9" font-weight="900" fill="white">世界1</text>
+        <text x="75" y="132" text-anchor="middle" font-size="10" font-weight="900" fill="#FF7A3D">2¹ = 2世界</text>
+
+        <!-- 2 qubits -->
+        <rect x="165" y="20" width="130" height="120" rx="14" fill="#E8FFF8" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="230" y="46" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1a2e">2量子ビット</text>
+        <circle cx="195" cy="85" r="16" fill="#3DFFCE" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="195" y="90" text-anchor="middle" font-size="8" font-weight="900">00</text>
+        <circle cx="230" cy="85" r="16" fill="#A8FF3D" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="230" y="90" text-anchor="middle" font-size="8" font-weight="900">01</text>
+        <circle cx="195" cy="115" r="16" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="195" y="120" text-anchor="middle" font-size="8" font-weight="900">10</text>
+        <circle cx="230" cy="115" r="16" fill="#FF9EE0" stroke="#1a1a2e" stroke-width="2"/>
+        <text x="230" y="120" text-anchor="middle" font-size="8" font-weight="900">11</text>
+        <text x="265" y="90" text-anchor="middle" font-size="14">…</text>
+        <text x="230" y="132" text-anchor="middle" font-size="10" font-weight="900" fill="#3DB5FF">2² = 4世界</text>
+
+        <!-- 10 qubits -->
+        <rect x="320" y="20" width="145" height="120" rx="14" fill="#F0EAFF" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="392" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1a2e">10量子ビット</text>
+        <text x="392" y="90" text-anchor="middle" font-size="32" font-weight="900" fill="#A855F7">1024</text>
+        <text x="392" y="112" text-anchor="middle" font-size="10" fill="#555">通りの世界で同時に！</text>
+        <text x="392" y="132" text-anchor="middle" font-size="10" font-weight="900" fill="#A855F7">2¹⁰ = 1024世界</text>
+
+        <!-- 100 qubits -->
+        <rect x="490" y="20" width="145" height="120" rx="14" fill="#FFE8F4" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="562" y="44" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1a2e">100量子ビット</text>
+        <text x="562" y="78" text-anchor="middle" font-size="11" font-weight="900" fill="#FF5CA8">宇宙の</text>
+        <text x="562" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#FF5CA8">原子の数</text>
+        <text x="562" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#FF5CA8">より多い！</text>
+        <text x="562" y="132" text-anchor="middle" font-size="10" font-weight="900" fill="#FF5CA8">2¹⁰⁰世界🤯</text>
+      </svg>
+      <p style="font-size:0.83rem;color:#555;margin:0;">量子ビットが n個あると <strong>2ⁿ 個</strong> の世界で同時に計算できます。これが量子コンピューターの爆発的なパワーの源！</p>
+    </div>
+
+    <!-- Parallel worlds grid -->
+    <p class="body-text fade-in" style="margin-top:28px;"><strong>実際にどんな「パラレルワールド」で処理しているのかイメージしてみよう👇</strong></p>
+    <div class="worlds-grid fade-in">
+      <div class="world-card w1"><div class="wid">WORLD A</div><div class="wstate">000</div><div class="wdesc">全部0の世界</div></div>
+      <div class="world-card w2"><div class="wid">WORLD B</div><div class="wstate">001</div><div class="wdesc">最後だけ1の世界</div></div>
+      <div class="world-card w3"><div class="wid">WORLD C</div><div class="wstate">010</div><div class="wdesc">真ん中が1の世界</div></div>
+      <div class="world-card w4"><div class="wid">WORLD D</div><div class="wstate">011</div><div class="wdesc">2つが1の世界</div></div>
+      <div class="world-card w5"><div class="wid">WORLD E</div><div class="wstate">100</div><div class="wdesc">最初だけ1の世界</div></div>
+      <div class="world-card w6"><div class="wid">WORLD F</div><div class="wstate">101</div><div class="wdesc">両端が1の世界</div></div>
+      <div class="world-card w7"><div class="wid">WORLD G</div><div class="wstate">110</div><div class="wdesc">最初2つが1の世界</div></div>
+      <div class="world-card w8"><div class="wid">WORLD H</div><div class="wstate">111</div><div class="wdesc">全部1の世界</div></div>
+    </div>
+    <p style="font-size:0.8rem;color:#888;text-align:center;margin-top:8px;">3量子ビット → 2³ = 8つの世界で同時計算！</p>
+
+    <!-- Compare -->
+    <div class="compare fade-in" style="margin-top:32px;">
+      <div class="cmp-card cmp-classic">
+        <h3>🖥 普通のコンピューター</h3>
+        <ul>
+          <li>ビット（0か1）を使う</li>
+          <li>1ステップずつ順番に計算</li>
+          <li>答えを1つずつ試す</li>
+          <li>室温で動く（扱いやすい）</li>
+          <li>あらゆる用途に使える</li>
+          <li>ソフトウェアが豊富</li>
+        </ul>
+      </div>
+      <div class="cmp-card cmp-quantum">
+        <h3>⚛️ 量子コンピューター</h3>
+        <ul>
+          <li>量子ビット（0でも1でも両方）</li>
+          <li>全パターンを同時に計算</li>
+          <li>可能性を一気に探索</li>
+          <li>マイナス273℃付近が必要</li>
+          <li>特定の問題に超強い</li>
+          <li>まだ開発途上（将来性◎）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider wrap"><div class="divider-line"></div><div class="divider-emoji">💻</div><div class="divider-line"></div></div>
+
+<!-- ======= SECTION 3 ======= -->
+<section id="try" class="sec-alt2">
+  <div class="wrap">
+    <div class="sec-header fade-in">
+      <div class="sec-num-badge">04</div>
+      <h2 class="sec-title">一般の人が量子コンピューターを試しで使う方法</h2>
+    </div>
+
+    <div class="hl sky fade-in">
+      🎉 実は量子コンピューター、<strong>今すぐ無料で触れる</strong>サービスがあります！
+    </div>
+
+    <!-- Recommended route SVG -->
+    <div class="card fade-in">
+      <div class="card-title">🗺 はじめての人向け おすすめルート</div>
+      <svg width="100%" viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg" style="max-width:560px;display:block;margin:8px auto;">
+        <rect x="10" y="20" width="110" height="50" rx="12" fill="#A8FF3D" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="65" y="43" text-anchor="middle" font-size="10" font-weight="900" fill="#1a1a2e">① Quantum</text>
+        <text x="65" y="57" text-anchor="middle" font-size="10" font-weight="900" fill="#1a1a2e">Game</text>
+        <text x="65" y="80" text-anchor="middle" font-size="8" fill="#555">ゲームで学ぶ</text>
+
+        <text x="132" y="50" font-size="20" fill="#FF7A3D">→</text>
+
+        <rect x="155" y="20" width="110" height="50" rx="12" fill="#FFE44D" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="210" y="50" text-anchor="middle" font-size="10" font-weight="900" fill="#1a1a2e">② Quirk</text>
+        <text x="210" y="80" text-anchor="middle" font-size="8" fill="#555">ビジュアルで触る</text>
+
+        <text x="277" y="50" font-size="20" fill="#FF7A3D">→</text>
+
+        <rect x="300" y="20" width="130" height="50" rx="12" fill="#3DFFCE" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="365" y="43" text-anchor="middle" font-size="10" font-weight="900" fill="#1a1a2e">③ IBM</text>
+        <text x="365" y="57" text-anchor="middle" font-size="10" font-weight="900" fill="#1a1a2e">Quantum</text>
+        <text x="365" y="80" text-anchor="middle" font-size="8" fill="#555">本物の量子PCを使う</text>
+
+        <text x="442" y="50" font-size="20" fill="#FF7A3D">→</text>
+
+        <rect x="465" y="20" width="120" height="50" rx="12" fill="#FF5CA8" stroke="#1a1a2e" stroke-width="2.5"/>
+        <text x="525" y="43" text-anchor="middle" font-size="10" font-weight="900" fill="white">④ Amazon</text>
+        <text x="525" y="57" text-anchor="middle" font-size="10" font-weight="900" fill="white">Braket</text>
+        <text x="525" y="80" text-anchor="middle" font-size="8" fill="#777">複数機種を選べる</text>
+      </svg>
+    </div>
+
+    <div class="step-list fade-in">
+      <div class="step-item">
+        <div class="step-icon" style="background:#A8FF3D;">🎮</div>
+        <div class="step-body">
+          <h4>① Quantum Game（量子ゲーム）</h4>
+          <p>光子（フォトン）を操作しながら量子力学をゲーム感覚で体験！コード不要、英語だけど直感的に遊べます。まずここからがおすすめ♡</p>
+          <div class="tags"><span class="tag yellow">完全無料</span><span class="tag mint">コード不要</span><span class="tag">英語</span></div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon" style="background:#FFE44D;">🔲</div>
+        <div class="step-body">
+          <h4>② Quirk（量子回路ビジュアライザー）</h4>
+          <p>ブラウザ上でドラッグ＆ドロップして量子回路を組めます。「どんな動きをするのか」をビジュアルで理解したい人にぴったり！</p>
+          <div class="tags"><span class="tag yellow">完全無料</span><span class="tag mint">コード不要</span><span class="tag">日本語対応</span></div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon" style="background:#3DFFCE;">🔬</div>
+        <div class="step-body">
+          <h4>③ IBM Quantum（IBMが無料提供）</h4>
+          <p>本物の量子コンピューターを無料で使えるクラウドサービス。プログラミング言語「Qiskit（キスキット）」でコードを書いて量子回路を動かせます！</p>
+          <div class="tags"><span class="tag yellow">無料あり</span><span class="tag mint">Python / Qiskit</span><span class="tag">本物の量子PC</span></div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon" style="background:#FF5CA8;">☁️</div>
+        <div class="step-body">
+          <h4>④ Amazon Braket（Amazonが提供）</h4>
+          <p>AWSのクラウドサービス。複数の量子コンピューターメーカーの機械を選んで使えるのが特徴。まずはシミュレーターで練習できます。</p>
+          <div class="tags"><span class="tag pink">有料（従量制）</span><span class="tag">複数機種</span><span class="tag">シミュレーターあり</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider wrap"><div class="divider-line"></div><div class="divider-emoji">⚙️</div><div class="divider-line"></div></div>
+
+<!-- ======= SECTION 4 ======= -->
+<section id="types" class="sec-alt3">
+  <div class="wrap">
+    <div class="sec-header fade-in">
+      <div class="sec-num-badge">05</div>
+      <h2 class="sec-title">ゲート型とアニーリング型の違い</h2>
+    </div>
+
+    <p class="body-text fade-in">量子コンピューターには大きく分けて <strong>２つの方式</strong> があります。得意なことが全然違うので、目的によって使い分けます。</p>
+
+    <!-- Pizza analogy SVG -->
+    <div class="card fade-in">
+      <div class="card-title">🍕 わかりやすい例え話！</div>
+      <svg width="100%" viewBox="0 0 580 160" xmlns="http://www.w3.org/2000/svg" style="max-width:540px;display:block;margin:8px auto 12px;">
+        <!-- Gate type: laptop -->
+        <rect x="20" y="20" width="240" height="120" rx="16" fill="#E8D5FF" stroke="#1a1a2e" stroke-width="3"/>
+        <text x="140" y="46" text-anchor="middle" font-size="12" font-weight="900" fill="#A855F7">⚙️ ゲート型</text>
+        <text x="100" y="100" text-anchor="middle" font-size="48">💻</text>
+        <text x="190" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#555">何でもできる</text>
+        <text x="190" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#555">パソコン</text>
+        <text x="190" y="114" text-anchor="middle" font-size="9" fill="#777">Word,Excel,ゲーム...</text>
+        <text x="140" y="136" text-anchor="middle" font-size="9" font-weight="700" fill="#A855F7">= 汎用型（色々できる）</text>
+
+        <!-- vs -->
+        <text x="290" y="100" text-anchor="middle" font-size="20" font-weight="900" fill="#FF7A3D">VS</text>
+
+        <!-- Annealing type: motorbike -->
+        <rect x="320" y="20" width="240" height="120" rx="16" fill="#D6EEFF" stroke="#1a1a2e" stroke-width="3"/>
+        <text x="440" y="46" text-anchor="middle" font-size="12" font-weight="900" fill="#3DB5FF">🧲 アニーリング型</text>
+        <text x="380" y="100" text-anchor="middle" font-size="48">🛵</text>
+        <text x="480" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#555">配達に</text>
+        <text x="480" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#555">特化したバイク</text>
+        <text x="480" y="112" text-anchor="middle" font-size="9" fill="#777">最短ルートを爆速で！</text>
+        <text x="440" y="136" text-anchor="middle" font-size="9" font-weight="700" fill="#3DB5FF">= 専用型（最適化が超速）</text>
+      </svg>
+      <p style="font-size:0.86rem;color:#555;margin:0;"><strong>ゲート型</strong>はパソコンのように「何でもできる汎用マシン」を目指しています。<strong>アニーリング型</strong>は「最短ルート・最適な組み合わせ」を探す問題だけを超高速で解きます。</p>
+    </div>
+
+    <div class="type-grid fade-in">
+      <div class="type-card tc-gate">
+        <div class="ticon">⚙️</div>
+        <h3>ゲート型</h3>
+        <div class="tsub">= 汎用型量子コンピューター</div>
+        <ul>
+          <li>量子回路（ゲート）で処理を組み立てる</li>
+          <li>様々な計算ができる汎用性</li>
+          <li>Google・IBMが開発している主流</li>
+          <li>エラーが起きやすく制御が難しい</li>
+          <li>まだ発展途上だが将来性◎</li>
+          <li>得意：暗号・化学シミュレーション</li>
+        </ul>
+      </div>
+      <div class="type-card tc-anneal">
+        <div class="ticon">🧲</div>
+        <h3>アニーリング型</h3>
+        <div class="tsub">= 最適化問題専用マシン</div>
+        <ul>
+          <li>エネルギーが最小になる状態を探す</li>
+          <li>「最適な組み合わせ」を見つけるのが得意</li>
+          <li>D-Wave社が代表的メーカー</li>
+          <li>ゲート型より安定して動かしやすい</li>
+          <li>できる計算の種類は限られる</li>
+          <li>得意：配送ルート・金融リスク計算</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Real world use cases SVG -->
+    <div class="card fade-in">
+      <div class="card-title">🏭 実社会での活用例</div>
+      <svg width="100%" viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" style="max-width:580px;display:block;margin:8px auto 12px;">
+        <!-- Gate applications -->
+        <rect x="10" y="10" width="290" height="160" rx="16" fill="#F0EAFF" stroke="#A855F7" stroke-width="2.5"/>
+        <text x="155" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="#A855F7">⚙️ ゲート型の活用例</text>
+        <rect x="26" y="50" width="258" height="34" rx="10" fill="#E8D5FF" stroke="#A855F7" stroke-width="1.5"/>
+        <text x="155" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#1a1a2e">💊 新薬の分子シミュレーション</text>
+        <text x="155" y="76" text-anchor="middle" font-size="9" fill="#555">タンパク質の構造を高速解析</text>
+        <rect x="26" y="92" width="258" height="34" rx="10" fill="#E8D5FF" stroke="#A855F7" stroke-width="1.5"/>
+        <text x="155" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#1a1a2e">🔐 暗号の解読・開発</text>
+        <text x="155" y="118" text-anchor="middle" font-size="9" fill="#555">現在の暗号方式を見直す研究</text>
+        <rect x="26" y="134" width="258" height="28" rx="10" fill="#E8D5FF" stroke="#A855F7" stroke-width="1.5"/>
+        <text x="155" y="151" text-anchor="middle" font-size="10" font-weight="700" fill="#1a1a2e">🤖 AIの高速学習（研究中）</text>
+
+        <!-- Annealing applications -->
+        <rect x="320" y="10" width="290" height="160" rx="16" fill="#E8F8FF" stroke="#3DB5FF" stroke-width="2.5"/>
+        <text x="465" y="36" text-anchor="middle" font-size="12" font-weight="900" fill="#3DB5FF">🧲 アニーリング型の活用例</text>
+        <rect x="336" y="50" width="258" height="34" rx="10" fill="#D6EEFF" stroke="#3DB5FF" stroke-width="1.5"/>
+        <text x="465" y="63" text-anchor="middle" font-size="10" font-weight="700" fill="#1a1a2e">🚃 電車のダイヤ最適化（実用化）</text>
+        <text x="465" y="76" text-anchor="middle" font-size="9" fill="#555">日本で実際に導入が進む</text>
+        <rect x="336" y="92" width="258" height="34" rx="10" fill="#D6EEFF" stroke="#3DB5FF" stroke-width="1.5"/>
+        <text x="465" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#1a1a2e">📦 物流ルートの最適化</text>
+        <text x="465" y="118" text-anchor="middle" font-size="9" fill="#555">配送を一番効率よくする経路を計算</text>
+        <rect x="336" y="134" width="258" height="28" rx="10" fill="#D6EEFF" stroke="#3DB5FF" stroke-width="1.5"/>
+        <text x="465" y="151" text-anchor="middle" font-size="10" font-weight="700" fill="#1a1a2e">💰 金融リスクの計算</text>
+      </svg>
+    </div>
+
+    <div class="hl pink fade-in">
+      🌟 アニーリング型は日本でも実用化が進んでいます！電車の運行ダイヤや工場の生産ラインの最適化など、身近なところで使われ始めています。
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-title">⚛️ 量子の世界へようこそ！</div>
+    <p>量子コンピューターはまだ発展途上。<br>解明されていないことがたくさんあります。<br>あなたが将来、その謎を解く研究者になるかも <span class="heart">♡</span></p>
+    <p style="margin-top:20px;font-size:0.75rem;opacity:0.4;">Quantum × Parallel World — for next generation</p>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .card, .world-card, .type-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '34px';
+    cursor.style.height = '34px';
+    cursor.style.background = '#FF5CA8';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '22px';
+    cursor.style.height = '22px';
+    cursor.style.background = '#FFE44D';
+  });
+});
+
+// Fade in on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
